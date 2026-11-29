@@ -1,4 +1,4 @@
-gxde (2026.11.29) UNRELEASED; urgency=medium
+gxde (2026.11.29-1) UNRELEASED; urgency=medium
 
   [ shenmo ]
   * Wayland 会话默认合成器切换为 flakewm：gxde-wayland-session 依赖
@@ -8,9 +8,9 @@ gxde (2026.11.29) UNRELEASED; urgency=medium
   * gxde-control-center 适配 flakewm 的 /etc/flakewm/config.json
 
   [ gfdgd_xi ]
-  * feat: add 水杉输入法 msime-linux
+  * feat: add wowtype
 
- -- gfdgd_xi <3025613752@qq.com>  Sun, 29 Nov 2026 10:32:02 +0800
+ -- gfdgd_xi <3025613752@qq.com>  Sun, 29 Nov 2026 13:51:58 +0800
 
 gxde (2026.11.21) UNRELEASED; urgency=medium
 
