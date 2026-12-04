@@ -14,6 +14,11 @@ if [[ "$DESTDIR" == "" ||  ! -f "$DESTDIR/etc/os-release" ]] ; then
     echo "Target filesystem is invalid: $DESTDIR"
     exit 1
 fi
+# Java Files.getFileStore (used by Gradle) needs a / entry in /proc/mounts.
+# 普通目录需先成为挂载点，再挂载子目录，确保 chroot 内可识别根文件系统。
+if ! mountpoint -q "$DESTDIR"; then
+    mount --bind "$DESTDIR" "$DESTDIR" || exit 1
+fi
 mount --bind /dev "$DESTDIR/dev"
 mount --bind /run  "$DESTDIR/run"
 mount --bind /media  "$DESTDIR/media"
