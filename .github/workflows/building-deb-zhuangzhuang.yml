@@ -30,6 +30,7 @@ jobs:
       arch: i386
       rootfs-codename: trixie
       rootfs-source: https://deb.debian.org/debian/
+      rootfs-use-prebuilt: true
       gxde-codename: lizhi
       gxde-codename-upload: zhuangzhuang
 
@@ -41,6 +42,7 @@ jobs:
       arch: amd64
       rootfs-codename: trixie
       rootfs-source: https://deb.debian.org/debian/
+      rootfs-use-prebuilt: true
       gxde-codename: lizhi
       gxde-codename-upload: zhuangzhuang
 
@@ -52,6 +54,7 @@ jobs:
       arch: arm64
       rootfs-codename: trixie
       rootfs-source: https://deb.debian.org/debian/
+      rootfs-use-prebuilt: true
       gxde-codename: lizhi
       gxde-codename-upload: zhuangzhuang
 
@@ -63,6 +66,7 @@ jobs:
       arch: riscv64
       rootfs-codename: trixie
       rootfs-source: https://deb.debian.org/debian/
+      rootfs-use-prebuilt: true
       gxde-codename: lizhi
       gxde-codename-upload: zhuangzhuang
 
@@ -74,5 +78,6 @@ jobs:
       arch: loong64
       rootfs-codename: trixie
       rootfs-source: http://loong13.debian.net/debian-loong64/
+      rootfs-use-prebuilt: true
       gxde-codename: lizhi
       gxde-codename-upload: zhuangzhuang
