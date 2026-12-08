@@ -20,14 +20,19 @@ GXDE_CROSS_ARCH=$2
 #isUbuntu=$(cat /etc/os-release | grep Ubuntu | wc -l)
 
 
+mkdir -p /etc/apt/sources.list.d
+# 预构建 rootfs 里已写好 GXDE 源，避免重复追加同一条 source
+add_gxde_source() {
+    grep -qxF "$1" /etc/apt/sources.list.d/gxde-os.list 2>/dev/null || echo "$1" >> /etc/apt/sources.list.d/gxde-os.list
+}
 if [[ $1 == "" ]] || [[ $1 == "tianlu" ]]; then
-    echo "deb [trusted=true] https://repo1.gxde.top/gxde-os/tianlu ./" >> /etc/apt/sources.list.d/gxde-os.list
-    echo "deb [trusted=true] https://repo1.gxde.top/gxde-os/bixie ./" >> /etc/apt/sources.list.d/gxde-os.list
+    add_gxde_source "deb [trusted=true] https://repo1.gxde.top/gxde-os/tianlu ./"
+    add_gxde_source "deb [trusted=true] https://repo1.gxde.top/gxde-os/bixie ./"
 elif [[ $1 == "zhuangzhuang" ]];then
-    echo "deb [trusted=true] https://repo1.gxde.top/gxde-os/zhuangzhuang ./" >> /etc/apt/sources.list.d/gxde-os.list
-    echo "deb [trusted=true] https://repo1.gxde.top/gxde-os/lizhi ./" >> /etc/apt/sources.list.d/gxde-os.list
+    add_gxde_source "deb [trusted=true] https://repo1.gxde.top/gxde-os/zhuangzhuang ./"
+    add_gxde_source "deb [trusted=true] https://repo1.gxde.top/gxde-os/lizhi ./"
 else
-    echo "deb [trusted=true] https://repo1.gxde.top/gxde-os/$1 ./" >> /etc/apt/sources.list.d/gxde-os.list
+    add_gxde_source "deb [trusted=true] https://repo1.gxde.top/gxde-os/$1 ./"
 fi
 #if [[ $(dpkg --print-architecture) == "loong64" ]]; then
 #    echo "deb [trusted=true] https://deb.debian.org/debian-ports/ unreleased main" > /etc/apt/sources.list.d/debian-unreleased.list

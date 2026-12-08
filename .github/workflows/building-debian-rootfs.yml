@@ -1,0 +1,92 @@
+name: Build Debian Rootfs for GXDE
+
+# 每周更新一次预构建 rootfs，供 building-deb 系列工作流直接下载解压，
+# 避免每次编译都从零 debootstrap。
+on:
+  schedule:
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  REPOSITORY: https://github.com/GXDE-OS/GXDE
+
+jobs:
+  build:
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            rootfs-codename: trixie
+            rootfs-source: https://deb.debian.org/debian/
+            runner: ubuntu-24.04
+          - arch: i386
+            rootfs-codename: trixie
+            rootfs-source: https://deb.debian.org/debian/
+            runner: ubuntu-24.04
+          - arch: arm64
+            rootfs-codename: trixie
+            rootfs-source: https://deb.debian.org/debian/
+            runner: ubuntu-24.04-arm
+          - arch: riscv64
+            rootfs-codename: trixie
+            rootfs-source: https://deb.debian.org/debian/
+            runner: ubuntu-24.04
+          - arch: loong64
+            rootfs-codename: trixie
+            rootfs-source: http://loong13.debian.net/debian-loong64/
+            runner: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build rootfs ${{ matrix.arch }}-${{ matrix.rootfs-codename }}
+        run: |
+          env ROOTFS_BUILD=1 \
+            ROOTFS_GXDE_CODENAME=zhuangzhuang \
+            ROOTFS_OUTPUT=debian-rootfs-${{ matrix.arch }}-${{ matrix.rootfs-codename }}.tar.zst \
+            bash .github/workflows/configure-building-enviroment-base-system.sh \
+              ${{ matrix.arch }} \
+              ${{ matrix.rootfs-codename }} \
+              $REPOSITORY \
+              $REPOSITORY \
+              ${{ matrix.rootfs-source }}
+
+      - name: Upload rootfs artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rootfs-${{ matrix.arch }}-${{ matrix.rootfs-codename }}
+          path: debian-rootfs-*.tar.zst
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+
+  release:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Download all rootfs artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: rootfs
+          merge-multiple: true
+
+      - name: Publish to debian-rootfs release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: debian-rootfs
+          name: debian-rootfs
+          files: rootfs/debian-rootfs-*.tar.zst
+          overwrite_files: true
+          generate_release_notes: false
+          body: |
+            预构建的 Debian trixie rootfs，每周自动更新，供 GXDE 打包工作流直接下载解压。
+            压缩包内已配置 GXDE 源、gxde-desktop-base 及常见编译依赖，不包含具体源码包的编译依赖。
+            资产命名格式：`debian-rootfs-<架构>-<发行版代号>.tar.zst`。
+        env:
+          GITHUB_TOKEN: ${{ secrets.RELEASE_TOCKEN_GITHUB }}

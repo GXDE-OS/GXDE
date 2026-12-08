@@ -52,6 +52,12 @@ on:
         description: 'Build deb to which arch'
         required: false
 
+      rootfs-use-prebuilt:
+        type: boolean
+        description: 'Download prebuilt rootfs from GXDE-OS/GXDE debian-rootfs release instead of debootstrap'
+        required: false
+        default: false
+
       display-name:
         required: false
         type: string
@@ -82,7 +88,12 @@ jobs:
             isBackport=backport
           fi
           export REPO_BRANCH=${{ github.ref_name }}
+          if [[ ${{ inputs.rootfs-use-prebuilt }} == true ]]; then
+            usePrebuilt=1
+            rootfsUrl=https://github.com/GXDE-OS/GXDE/releases/download/debian-rootfs/debian-rootfs-${{ inputs.arch }}-${{ inputs.rootfs-codename }}.tar.zst
+          fi
           env GXDE_ARCH=${{ inputs.arch }} GXDE_CROSS_ARCH=${{ inputs.gxde-cross-arch }} \
+            USE_PREBUILT_ROOTFS=$usePrebuilt ROOTFS_URL=$rootfsUrl \
             bash .github/workflows/configure-building-enviroment-base-system.sh ${{ inputs.arch }} \
             ${{ inputs.rootfs-codename }} \
             $REPOSITORY \
