@@ -73,22 +73,8 @@ fi
 
 apt_update
 
-cd /
-for i in {1..5}; do
-    if apt download gxde-desktop-base; then
-        break
-    fi
-    sleep 2
-done
-if ! compgen -G 'gxde-desktop-base_*.deb' > /dev/null; then
-    echo "Failed to download gxde-desktop-base" >&2
-    exit 1
-fi
-for deb in gxde-desktop-base_*.deb; do
-    [[ -e "$deb" ]] || continue
-    dpkg -x "$deb" /
-    rm -f "$deb"
-done
+apt install gxde-desktop-base -y
+apt full-upgrade -y
 
 apt-get clean
 rm -rf /var/cache/apt/archives/*.deb
