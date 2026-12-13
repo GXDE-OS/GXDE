@@ -10,7 +10,7 @@ if [[ -b "$1" ]] ; then
     mount "$1" "$DESTDIR"
 fi
 shift
-if [[ "$DESTDIR" == "" ||  ! -f "$DESTDIR/etc/os-release" ]] ; then
+if [[ "$DESTDIR" == "" ||  ! -d "$DESTDIR/usr/bin" ]] ; then
     echo "Target filesystem is invalid: $DESTDIR"
     exit 1
 fi
