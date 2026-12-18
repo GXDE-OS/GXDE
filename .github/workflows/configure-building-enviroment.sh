@@ -85,6 +85,12 @@ if [[ -f /etc/apt/sources.list.d/debian-backports.list ]]; then
     dch --bpo ""
     sed -i "s/~bpo/-bpo/g" debian/changelog
 fi
+cat > /etc/apt/preferences.d/broken-cmake <<'PIN'
+# Debian bug #1157923: missing shared library dependencies
+Package: cmake cmake-data
+Pin: version 4.4.5-1~bpo13+1
+Pin-Priority: -1
+PIN
 for i in {1..5};
 do
     apt build-dep . -y
