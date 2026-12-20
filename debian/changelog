@@ -1,3 +1,11 @@
+gxde (2026.12.20-1) UNRELEASED; urgency=medium
+
+  [ shenmo ]
+  * Stop recommending x11vnc from gxde-desktop and gxde-desktop-extra;
+    install it explicitly only when X11 VNC support is wanted.
+
+ -- shenmo <shenmo@spark-app.store>  Sun, 20 Dec 2026 20:20:00 +0800
+
 gxde (2026.11.29-1) UNRELEASED; urgency=medium
 
   [ shenmo ]
