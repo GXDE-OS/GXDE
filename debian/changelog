@@ -1,3 +1,12 @@
+gxde (2026.12.28-1) UNRELEASED; urgency=medium
+
+  [ shenmo ]
+  * 默认输入法收敛为 WowType + 键盘：
+    - gxde-desktop 不再推荐 fcitx5-table；
+    - gxde-desktop-extra 不再推荐 gxde-freewb（极点五笔）。
+
+ -- shenmo <shenmo@spark-app.store>  Mon, 28 Dec 2026 23:45:00 +0800
+
 gxde (2026.12.26-1) UNRELEASED; urgency=medium
 
   [ shenmo ]
