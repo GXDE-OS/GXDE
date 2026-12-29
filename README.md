@@ -55,7 +55,7 @@ Forum: https://bbs.spark-app.store/
 
 
 ## System Installation
-> Currently, ISO supports amd64, arm64
+> Currently, ISO supports amd64, arm64, loong64, riscv64
 
 
 Please check https://www.gxde.top/en/install/
